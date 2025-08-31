@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In / Register</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .login-container {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 320px;
+    text-align: center;
+  }
+
+  h2 { margin-bottom: 20px; }
+
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px 8px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    background: #007bff;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  button:hover { background: #0056b3; }
+
+  .error { color: red; font-size: 14px; margin-top: 10px; }
+  .toggle { margin-top: 10px; font-size: 14px; cursor: pointer; color: #007bff; }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <h2 id="formTitle">Sign In</h2>
+  <input type="text" id="username" placeholder="Username" required>
+  <input type="password" id="password" placeholder="Password" required>
+  <button id="actionBtn">Login</button>
+  <div class="error" id="error"></div>
+  <div class="toggle" id="toggleForm">Don't have an account? Register</div>
+</div>
+
+<script>
+  const formTitle = document.getElementById('formTitle');
+  const actionBtn = document.getElementById('actionBtn');
+  const toggleForm = document.getElementById('toggleForm');
+  const errorDiv = document.getElementById('error');
+
+  let isLogin = true; // toggle between login and register
+
+  toggleForm.addEventListener('click', () => {
+    isLogin = !isLogin;
+    formTitle.textContent = isLogin ? 'Sign In' : 'Register';
+    actionBtn.textContent = isLogin ? 'Login' : 'Register';
+    toggleForm.textContent = isLogin ? "Don't have an account? Register" : "Already have an account? Login";
+    errorDiv.textContent = "";
+  });
+
+  actionBtn.addEventListener('click', () => {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    if(!username || !password){
+      errorDiv.textContent = "Please fill both fields!";
+      return;
+    }
+
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+
+    if(isLogin){
+      // LOGIN
+      const user = users.find(u => u.username === username && u.password === password);
+      if(user){
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('currentUser', username);
+        window.location.href = 'index.html';
+      } else {
+        errorDiv.textContent = "Invalid username or password!";
+      }
+    } else {
+      // REGISTER
+      const exists = users.some(u => u.username === username);
+      if(exists){
+        errorDiv.textContent = "Username already exists!";
+        return;
+      }
+      users.push({username, password});
+      localStorage.setItem('users', JSON.stringify(users));
+      errorDiv.style.color = 'green';
+      errorDiv.textContent = "Registered successfully! You can now login.";
+      // automatically switch to login
+      isLogin = true;
+      formTitle.textContent = 'Sign In';
+      actionBtn.textContent = 'Login';
+      toggleForm.textContent = "Don't have an account? Register";
+    }
+  });
+</script>
+
+</body>
+</html>

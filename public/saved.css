@@ -1,0 +1,94 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f4f4f4;
+}
+
+header {
+  background-color: #232323;
+  color: white;
+  padding: 15px 30px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.saved-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 40px 30px;
+}
+
+.saved-item {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.saved-item:hover {
+  transform: translateY(-5px);
+}
+
+.saved-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.item-info {
+  padding: 15px;
+}
+
+.item-info h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+  color: #333;
+}
+
+.item-info p {
+  color: #555;
+  font-size: 15px;
+}
+
+.item-info .price {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 15px 15px;
+}
+
+.actions button {
+  padding: 8px 14px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.remove-btn {
+  background-color: #e53935;
+  color: white;
+}
+
+.move-btn {
+  background-color: #4caf50;
+  color: white;
+}
+
+.remove-btn:hover {
+  background-color: #c62828;
+}
+
+.move-btn:hover {
+  background-color: #388e3c;
+}
